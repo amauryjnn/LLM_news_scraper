@@ -1,0 +1,32 @@
+# ============================================================================
+# Bloomberg News Intelligence Pipeline — Configuration
+# ============================================================================
+
+# --- Bloomberg API (Mobile) ---
+bloomberg:
+  base_url: "https://cdn-mobapi.bloomberg.com"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+  oldest_article_days: 1.0  # Only fetch articles from the last N days
+
+# --- LLM Configuration (LM Studio) ---
+llm:
+  api_base: "http://127.0.0.1:1234/v1"
+  api_key: "lm-studio"
+
+  summary:
+    model: "google/gemma-4-26b-a4b-qat"
+    temperature: 0.15
+    max_tokens: 200000   # Long narrative output per section
+
+  report:
+    model: "google/gemma-4-26b-a4b-qat"
+    temperature: 0.3
+    max_tokens: 32000  # Very large — final consolidated report
+
+# --- Output ---
+output:
+  report_dir: "output"
+  pdf_dir: "output/pdfs"
+  summary_dir: "output/summaries"
+  data_dir: "data"
+  report_format: "md"

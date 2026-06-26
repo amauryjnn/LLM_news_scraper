@@ -1,0 +1,7 @@
+feedparser
+requests
+beautifulsoup4
+openai
+pyyaml
+lxml
+playwright
